@@ -1,0 +1,47 @@
+{
+  "name": "ai-pravnik",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Pravni svetovalec - PWA aplikacija",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "lint": "eslint . --ext .ts,.svelte",
+    "format": "prettier --write .",
+    "test": "vitest",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.8",
+    "@sveltejs/kit": "^2.16.0",
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.16",
+    "@types/node": "^22.13.4",
+    "autoprefixer": "^10.4.20",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^24.0.0",
+    "postcss": "^8.5.2",
+    "prettier": "^3.5.0",
+    "prettier-plugin-svelte": "^3.3.3",
+    "svelte": "^5.19.6",
+    "svelte-check": "^4.1.4",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^1.6.0"
+  },
+  "dependencies": {
+    "@skeletonlabs/skeleton": "^3.1.0",
+    "@skeletonlabs/skeleton-svelte": "^1.0.0",
+    "dexie": "^4.0.10",
+    "nanoid": "^5.0.9",
+    "zod": "^3.24.1"
+  },
+  "packageManager": "pnpm@9.15.0+sha512.76e2379760a432dd7e22f593fb626d258a5142d4e8b970d3069b3efe6e4a4dbbd905d2da2331565b7f5e6c6a6e31aaf9deb2ee3b00d5adabce8d4b9c2ce2df1"
+}
