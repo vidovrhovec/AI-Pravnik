@@ -385,3 +385,5 @@ MIT License - glejte [LICENSE](LICENSE) za podrobnosti.
 ---
 
 **Made with ❤️ for legal accessibility**
+
+CI: workflow added (badge will appear after run)

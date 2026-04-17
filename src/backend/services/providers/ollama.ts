@@ -200,13 +200,23 @@ export class OllamaProvider extends BaseAIProvider {
 
   async checkHealth(): Promise<boolean> {
     try {
-      // Ollama ima /api/tags endpoint, ki vedno dela, če Ollama teče
+      // Check cache first (short TTL)
+      const { getCache, setCache } = await import("../services/cache");
+      const cacheKey = `health:ollama:${this.baseUrl}`;
+      const cached = getCache<boolean>(cacheKey);
+      if (typeof cached === "boolean") {
+        this._available = cached;
+        return cached;
+      }
+
       const tagsUrl = this.baseUrl.replace("/v1", "/api/tags");
       const response = await fetch(tagsUrl, {
         method: "GET",
         signal: AbortSignal.timeout(3000), // Kratki timeout za lokalni
       });
       this._available = response.ok;
+      // Cache result for 5 seconds
+      setCache(cacheKey, this._available, 5000);
       return this._available;
     } catch {
       this._available = false;
